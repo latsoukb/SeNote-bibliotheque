@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "matieres": [
+    { "id": "maths", "libelle": "Mathématiques", "couleur": "#2563eb" },
+    { "id": "francais", "libelle": "Français", "couleur": "#dc2626" },
+    { "id": "anglais", "libelle": "Anglais", "couleur": "#0891b2" },
+    { "id": "histoire-geo", "libelle": "Histoire-Géographie", "couleur": "#b45309" },
+    { "id": "svt", "libelle": "SVT", "couleur": "#16a34a" },
+    { "id": "physique-chimie", "libelle": "Physique-Chimie", "couleur": "#7c3aed" },
+    { "id": "philosophie", "libelle": "Philosophie", "couleur": "#475569" },
+    { "id": "autre", "libelle": "Autre", "couleur": "#64748b" }
+  ],
+  "documents": [
+    {
+      "id": "maths-3e-equations",
+      "titre": "Équations du premier degré",
+      "description": "Fiche de révision : cours, méthode, exemple commenté, exercices et corrigé.",
+      "type": "fascicule",
+      "matiere": "maths",
+      "niveaux": ["3e"],
+      "series": [],
+      "pages": 3,
+      "fichier": "documents/maths-3e-equations.pdf",
+      "taille": 101746,
+      "source": "SeNote (exemple)",
+      "licence": { "type": "oeuvre-auteur", "detail": "Écrit pour SeNote" },
+      "prix": { "gratuit": true },
+      "publiePar": "latsoukb",
+      "ajouteLe": "2026-12-14",
+      "exemple": true
+    },
+    {
+      "id": "maths-3e-devoir-calcul-litteral",
+      "titre": "Devoir surveillé : calcul littéral",
+      "description": "Sujet d'une heure sur 20 points, avec corrigé.",
+      "type": "devoir",
+      "matiere": "maths",
+      "niveaux": ["3e"],
+      "series": [],
+      "pages": 2,
+      "fichier": "documents/maths-3e-devoir-calcul-litteral.pdf",
+      "taille": 77521,
+      "source": "SeNote (exemple)",
+      "licence": { "type": "oeuvre-auteur", "detail": "Écrit pour SeNote" },
+      "prix": { "gratuit": true },
+      "publiePar": "latsoukb",
+      "ajouteLe": "2026-12-14",
+      "exemple": true
+    },
+    {
+      "id": "francais-4e-participe-passe",
+      "titre": "L'accord du participe passé",
+      "description": "Les trois règles essentielles, des exercices et leur corrigé.",
+      "type": "fascicule",
+      "matiere": "francais",
+      "niveaux": ["4e"],
+      "series": [],
+      "pages": 2,
+      "fichier": "documents/francais-4e-participe-passe.pdf",
+      "taille": 68400,
+      "source": "SeNote (exemple)",
+      "licence": { "type": "oeuvre-auteur", "detail": "Écrit pour SeNote" },
+      "prix": { "gratuit": true },
+      "publiePar": "latsoukb",
+      "ajouteLe": "2026-12-14",
+      "exemple": true
+    }
+  ]
+}
