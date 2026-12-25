@@ -39,7 +39,7 @@ jobs:
       - name: Préparer le site (catalogue et documents seulement)
         run: |
           mkdir -p _site
-          cp catalogue.json _site/
+          cp catalogue.json catalogue-v2.json _site/
           cp -r documents _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -42,6 +42,14 @@ Licences admises (`licence.type`) :
 2. Pousser sur `main`. Le document disparaît de la Bibliothèque au prochain chargement. Les copies déjà téléchargées dans les cahiers des élèves restent sur leurs tablettes.
 3. Si la réclamation porte sur un document resté dans l'historique Git, demander de l'aide pour le purger.
 
+## Le grand catalogue (`catalogue-v2.json`)
+
+Lu par SeNote 2.03 et plus ; `catalogue.json` reste pour les versions plus anciennes. Il est **construit** par
+`python3 scripts/importer.py` (ne pas le modifier à la main : ajouter la source autorisée au script).
+Pour retirer un document : l'ajouter à `RETRAITS` dans le script, supprimer son PDF, relancer le script.
+
+Sources hébergées, et pourquoi : voir `EN-ATTENTE.md`.
+
 ## Exemples
 
 Les documents marqués `"exemple": true` ont été écrits pour SeNote afin de tester la Bibliothèque. Leurs sources HTML sont dans `sources/`. On les régénère avec `node scripts/generer-exemples.mjs` (Chrome nécessaire), et on peut les retirer dès que de vrais documents sont publiés.

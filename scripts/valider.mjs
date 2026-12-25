@@ -83,14 +83,42 @@ for (const [i, d] of (cat.documents || []).entries()) {
   }
 }
 
-// Fichiers orphelins : un PDF qui n'est plus au catalogue doit être retiré du dépôt.
-const declared = new Set((cat.documents || []).map((d) => d.fichier));
-for (const f of fs.readdirSync(path.join(root, 'documents'))) {
-  if (!declared.has(`documents/${f}`)) err('documents/', `fichier hors catalogue : ${f}`);
+// catalogue-v2.json : le grand catalogue (niveau, matière, année, sujet ou corrigé), lu par SeNote 2.03 et plus.
+const RANGS = ['cfee', 'college', 'bfem', 'lycee', 'bac', 'universite'];
+const GENRES = ['sujet', 'corrige', 'cours', 'fascicule', 'exercices', 'article'];
+const big = JSON.parse(fs.readFileSync(path.join(root, 'catalogue-v2.json'), 'utf8'));
+const bigIds = new Set();
+for (const d of big.documents) {
+  const w = `v2 ${d.id}`;
+  if (!ID.test(d.id || '') || bigIds.has(d.id)) err(w, 'identifiant invalide ou en double');
+  bigIds.add(d.id);
+  if (!text(d.titre)) err(w, 'titre manquant');
+  if (!RANGS.includes(d.niveau)) err(w, `niveau inconnu « ${d.niveau} »`);
+  if (!big.matieres[d.matiere]) err(w, `matière inconnue « ${d.matiere} »`);
+  if (!GENRES.includes(d.genre)) err(w, `nature inconnue « ${d.genre} »`);
+  if (d.annee !== undefined && !(d.annee >= 1990 && d.annee <= 2100)) err(w, 'année invalide');
+  if (d.niveau === 'universite' && (!text(d.filiere) || !text(d.cycle))) err(w, 'filière et cycle obligatoires à l’université');
+  if (d.corrige && !big.documents.some((x) => x.id === d.corrige && x.genre === 'corrige')) err(w, 'corrigé introuvable');
+  if (!text(d.source)) err(w, 'SOURCE MANQUANTE');
+  const lic = d.licence || {};
+  if (!LICENCES[lic.type] || LICENCES[lic.type].some((c) => !text(lic[c]))) err(w, 'LICENCE MANQUANTE OU INCOMPLÈTE');
+  if (d.prix?.gratuit !== true) err(w, 'seuls les documents gratuits sont publiés');
+  const f = path.join(root, String(d.fichier));
+  if (!/^documents\/([a-z0-9-]+\/)?[a-z0-9-]+\.pdf$/.test(d.fichier || '') || !fs.existsSync(f)) err(w, `fichier absent ou mal nommé : ${d.fichier}`);
+  else {
+    if (fs.statSync(f).size !== d.taille || d.taille > 95 * 1024 * 1024) err(w, 'taille fausse ou fichier trop lourd');
+    if (fs.readFileSync(f).subarray(0, 5).toString() !== '%PDF-') err(w, 'ce fichier n’est pas un PDF');
+  }
+}
+
+// Fichiers orphelins : un PDF qui n'est plus à aucun catalogue doit être retiré du dépôt.
+const declared = new Set([...(cat.documents || []), ...big.documents].map((d) => d.fichier));
+for (const f of fs.readdirSync(path.join(root, 'documents'), { recursive: true })) {
+  if (String(f).endsWith('.pdf') && !declared.has(`documents/${f}`)) err('documents/', `fichier hors catalogue : ${f}`);
 }
 
 if (errors.length) {
   console.error(`✗ ${errors.length} erreur(s) :\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`✓ Catalogue valide : ${(cat.documents || []).length} document(s), ${matieres.size} matière(s).`);
+console.log(`✓ Catalogues valides : ${(cat.documents || []).length} et ${big.documents.length} document(s).`);
