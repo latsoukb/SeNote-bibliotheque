@@ -257,8 +257,8 @@ def axlou():
                      else 'cours' if 'cours' in slug else 'exercices')
             year = re.search(r'/uploads/(20\d\d)/', url)
             add(url, f'{titre} · {classe} S (Axlou Toth)', niveau, 'physique-chimie' if slug.startswith('pc') else 'maths',
-                'Axlou Toth (axloutoth.sn)', genre, int(year[1]) if year else None, licence=AXLOU, dossier='axlou',
-                lien=found[0]['link'], description='Document d’Axlou Toth. L’année est celle de sa mise en ligne.')
+                'Axlou Toth (axloutoth.sn)', genre, int(said[1]) if (said := re.search(r'\b(20[0-2]\d)\b', titre)) else int(year[1]) if year else None, licence=AXLOU, dossier='axlou',
+                lien=found[0]['link'], description='Document d’Axlou Toth. Sans année dans son titre, c’est celle de sa mise en ligne.')
 
 
 HAL_LICENCES = {'/by/4': 'CC BY 4.0', '/by-sa/4': 'CC BY-SA 4.0', '/zero/': 'CC0 1.0'}
