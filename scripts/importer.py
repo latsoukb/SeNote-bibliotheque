@@ -89,11 +89,12 @@ SUBJECTS = [
     ('economie-gestion', r'\beco|sci ?eco|gest|compta|\bgcf\b|\bcmc\b|manag|mang|\borg\b|\bmo\b|\baftg\b|fiscal|commerc'),
     ('informatique', r'inform'),
 ]
-LABEL = {'maths': 'Mathématiques', 'physique-chimie': 'Physique-Chimie', 'svt': 'SVT', 'philosophie': 'Philosophie',
+LABEL = {'maths': 'Mathématiques', 'physique-chimie': 'Sciences physiques', 'svt': 'SVT', 'philosophie': 'Philosophie',
          'francais': 'Français', 'histoire-geo': 'Histoire-Géographie', 'civilisation': 'Civilisation et études islamiques',
          'anglais': 'Anglais', 'espagnol': 'Espagnol', 'portugais': 'Portugais', 'arabe': 'Arabe', 'allemand': 'Allemand',
          'italien': 'Italien', 'russe': 'Russe', 'grec': 'Grec', 'latin': 'Latin', 'droit': 'Droit', 'economie-gestion': 'Économie et gestion',
-         'informatique': 'Informatique', 'lettres': 'Lettres et sciences humaines', 'sante': 'Santé', 'sciences': 'Sciences appliquées', 'technique': 'Séries techniques', 'toutes': 'Toutes les matières'}
+         'informatique': 'Informatique', 'lettres': 'Lettres et sciences humaines', 'sante': 'Santé', 'sciences': 'Sciences appliquées', 'technique': 'Séries techniques', 'toutes': 'Toutes les matières',
+         'lecture': 'Lecture', 'langage': 'Langage et expression orale', 'production-ecrits': 'Production d’écrits', 'vocabulaire': 'Vocabulaire', 'grammaire': 'Grammaire', 'conjugaison': 'Conjugaison', 'orthographe': 'Orthographe', 'ecriture': 'Copie et écriture', 'dictee': 'Dictée', 'activites-numeriques': 'Activités numériques', 'activites-geometriques': 'Activités géométriques', 'mesure': 'Activités de mesure', 'resolution-problemes': 'Résolution de problèmes', 'histoire': 'Histoire', 'geographie': 'Géographie', 'ist': 'Initiation scientifique et technologique (IST)', 'vivre-milieu': 'Vivre dans son milieu', 'vivre-ensemble': 'Vivre ensemble', 'eps': 'Éducation physique et sportive (EPS)', 'arts-plastiques': 'Arts plastiques', 'musique': 'Éducation musicale', 'arts-sceniques': 'Arts scéniques', 'education-civique': 'Éducation civique', 'efs': 'Économie familiale et sociale', 'technologie': 'Technologie', 'tme': 'Travaux manuels éducatifs', 'initiation-economie': 'Initiation à l’économie', 'ses': 'Sciences économiques et sociales', 'gestion-comptable': 'Gestion comptable et financière', 'cmc': 'Connaissance du monde contemporain', 'informatique-gestion': 'Informatique de gestion', 'management': 'Management des organisations'}
 
 
 def subject(*hints):
@@ -527,9 +528,12 @@ for e in out:
     classer(e)
     e.setdefault('lien', e.get('origine'))
 used = {e['matiere'] for e in out}
+# Les documents libres ajoutés par ajouter_libres.py restent au catalogue.
+if (ROOT / 'scripts' / 'libres.json').exists():
+    out += json.loads((ROOT / 'scripts' / 'libres.json').read_text())
 body = ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in out)
 (ROOT / 'catalogue-v2.json').write_text('{"majLe":"%s",\n"matieres":%s,\n"documents":[\n%s\n]}\n' % (
-    time.strftime('%Y-%m-%d'), json.dumps({k: v for k, v in LABEL.items() if k in used}, ensure_ascii=False), body))
+    time.strftime('%Y-%m-%d'), json.dumps(LABEL, ensure_ascii=False), body))
 print(len(out), 'documents', sum(e['taille'] for e in out) // 1000000, 'Mo ; échecs', len(failed))
 for f in failed:
     print(' ', *f)
