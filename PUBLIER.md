@@ -30,7 +30,7 @@ Licences admises (`licence.type`) :
    - `matiere` : un identifiant de la liste `matieres` ;
    - `niveaux` : parmi `6e`, `5e`, `4e`, `3e`, `2nde`, `1re`, `tle` ; `series` (lycée) parmi `L`, `S1`, `S2`, `S3`, `Autre` ;
    - `pages` et `taille` (en octets : `stat -f %z fichier.pdf` sur Mac) ;
-   - `source`, `licence`, `prix`, `publiePar`, `ajouteLe` (AAAA-MM-JJ).
+   - `source`, `lien` (page d'origine, en https), `licence`, `prix`, `publiePar`, `ajouteLe` (AAAA-MM-JJ).
 3. Vérifier en local : `node scripts/valider.mjs`.
 4. Pousser sur `main`. Le document apparaît sur les tablettes au prochain chargement du catalogue.
 
@@ -49,7 +49,3 @@ Lu par SeNote 2.03 et plus ; `catalogue.json` reste pour les versions plus ancie
 Pour retirer un document : l'ajouter à `RETRAITS` dans le script, supprimer son PDF, relancer le script.
 
 Sources hébergées, et pourquoi : voir `EN-ATTENTE.md`.
-
-## Exemples
-
-Les documents marqués `"exemple": true` ont été écrits pour SeNote afin de tester la Bibliothèque. Leurs sources HTML sont dans `sources/`. On les régénère avec `node scripts/generer-exemples.mjs` (Chrome nécessaire), et on peut les retirer dès que de vrais documents sont publiés.

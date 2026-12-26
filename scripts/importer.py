@@ -4,12 +4,17 @@
 Usage : python3 scripts/importer.py   (demande pypdf)
  - Office du Baccalauréat (officedubac.sn) : source officielle, sujets et corrigés du bac.
  - Annales de la FLSH (annalesflsh-ucad.sn) : revue publiée sous licence CC BY 4.0.
+ - Sésamath (manuel.sesamath.net) : manuels de mathématiques sous GNU FDL et CC BY-SA.
+ - Livrets IFADEM Sénégal (apprendre.auf.org) : CC BY-SA 4.0, écrit dans chaque livret.
+ - Axlou Toth (axloutoth.sn) : autorisation reçue, à condition que chaque document porte le lien de leur site.
+   Les fichiers vendus dans leur boutique (woocommerce) ne sont jamais pris.
+ - HAL (hal.science) : seulement les dépôts sous CC BY, CC BY-SA ou CC0 avec un auteur au Sénégal.
 AUNEGe (tous droits réservés), UNJF (cours réservés aux comptes universitaires) et les autres sites
 restent en attente d'une autorisation écrite : voir EN-ATTENTE.md. Ne rien ajouter ici sans elle.
 """
-import concurrent.futures, html, io, json, logging, re, sys, time, unicodedata
+import concurrent.futures, hashlib, html, io, json, logging, re, sys, time, unicodedata
 from pathlib import Path
-from urllib.parse import unquote, quote, urlsplit, urlunsplit
+from urllib.parse import unquote, quote, urljoin, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from pypdf import PdfReader
 
@@ -88,7 +93,7 @@ LABEL = {'maths': 'Mathématiques', 'physique-chimie': 'Physique-Chimie', 'svt':
          'francais': 'Français', 'histoire-geo': 'Histoire-Géographie', 'civilisation': 'Civilisation et études islamiques',
          'anglais': 'Anglais', 'espagnol': 'Espagnol', 'portugais': 'Portugais', 'arabe': 'Arabe', 'allemand': 'Allemand',
          'italien': 'Italien', 'russe': 'Russe', 'grec': 'Grec', 'latin': 'Latin', 'droit': 'Droit', 'economie-gestion': 'Économie et gestion',
-         'informatique': 'Informatique', 'lettres': 'Lettres et sciences humaines', 'technique': 'Séries techniques', 'toutes': 'Toutes les matières'}
+         'informatique': 'Informatique', 'lettres': 'Lettres et sciences humaines', 'sante': 'Santé', 'sciences': 'Sciences appliquées', 'technique': 'Séries techniques', 'toutes': 'Toutes les matières'}
 
 
 def subject(*hints):
@@ -171,16 +176,218 @@ def flsh():
                 filiere='Lettres et sciences humaines', cycle='Recherche', licence=CCBY)
 
 
+
+def bysa(version):
+    return {'type': 'creative-commons', 'version': version}
+
+
+def sesamath():
+    base = 'https://manuel.sesamath.net/index.php?page=telechargement_'
+    note = 'Par l’association Sésamath. Programme français : à rapprocher du programme sénégalais.'
+    more = dict(licence=bysa('CC BY-SA 2.0 FR'), description=note, dossier='sesamath')
+    add('https://manuel.sesamath.net/send_file.php?file=/files/cscm2_2012.pdf', 'Cahier de mathématiques CM2 (Sésamath, 2013)',
+        'cfee', 'maths', 'Sésamath', 'exercices', 2013, **more)
+    add('https://manuel.sesamath.net/send_file.php?file=/files/ms1s_2015.pdf', 'Manuel de mathématiques Première S (Sésamath, 2015)',
+        'lycee', 'maths', 'Sésamath', 'cours', 2015, **more)
+    # page, classe, niveau, année, motif du fichier de chapitre
+    for page, classe, niveau, year, wanted, genre, suffix in (
+            ('6e_2013', '6e', 'college', 2013, 'manuel_cours_', 'cours', ''),
+            ('5e_2010', '5e', 'college', 2010, 'manuel_chapitre_', 'cours', ''),
+            ('4e_2007', '4e', 'college', 2007, 'manuel_chapitre', 'cours', ''),
+            ('3e_2012', '3e', 'bfem', 2012, 'manuel_base_', 'exercices', ' · exercices'),
+            ('3e_2012', '3e', 'bfem', 2012, 'manuel_activ_', 'exercices', ' · activités'),
+            ('2nde_2014', 'Seconde', 'lycee', 2014, 'manuel_chapitre_', 'cours', '')):
+        body, heading = get(base + page), ''
+        for m in re.finditer(r'<h[2-6][^>]*>(.*?)</h[2-6]>|href="([^"]+\.pdf)"', body, re.S):
+            if m[1] is not None:
+                heading = text(m[1])
+                continue
+            url = urljoin(base + page, html.unescape(m[2]))
+            name = url.rsplit('/', 1)[-1]
+            if wanted not in name:
+                continue
+            code = re.sub(r'\.pdf$', '', name).split('_')[-1]
+            chapter = re.sub(r'^\s*(chapitre\s+)?' + re.escape(code[1:]) + r'\b[\s:.\-–]*', '', heading, flags=re.I).strip() or f'Chapitre {code}'
+            chapter = re.sub(r' \((\d)\)$', r', partie \1', chapter)
+            add(url, f'{chapter}{suffix} · Maths {classe} ({code}, Sésamath {year})', niveau, 'maths', 'Sésamath', genre, year,
+                lien=base + page, **more)
+
+
+def ifadem():
+    base = 'https://apprendre.auf.org/wp-content/uploads/2021/08/'
+    for name, titre, matiere in (
+            ('3_Livret_SENEGAL_demarche_scientifique', 'Conduire une démarche scientifique · livret IFADEM Sénégal 3', 'svt'),
+            ('4_Livret_SENEGAL_com_ecrite', 'Développer la communication écrite en français · livret IFADEM Sénégal 4', 'francais'),
+            ('5_1_Livret_SENEGAL_utiliser_fr_ens_maths', 'Enseigner les mathématiques (1re partie) · livret IFADEM Sénégal 5/1', 'maths'),
+            ('5_2_Livret_SENEGAL', 'Enseigner les mathématiques (2e partie) · livret IFADEM Sénégal 5/2', 'maths')):
+        add(base + name + '.pdf', titre, 'cfee', matiere, 'IFADEM et ministère de l’Éducation nationale du Sénégal', 'fascicule', 2016,
+            licence=bysa('CC BY-SA 4.0'), dossier='ifadem',
+            description='Livret de formation des maîtres de l’élémentaire : utile pour comprendre le programme et préparer le CFEE.')
+
+
+
+AXLOU = {'type': 'autorisation-ecrite',
+         'detail': 'Autorisation d’Axlou Toth reçue par SeNote en 2026, à condition de citer leur site sur chaque document'}
+AXLOU_PAGES = ['cours-math-ts1', 'mathematiques-cours-terminales-sts', 'math-cours-2nd', 'math-exo-2nd', 'math-cours-1ere',
+               'math-exo-1ere', 'pc-cours-2nd', 'pc-exo-1ere', 'pc-exo-1eres2', 'pc-exo-ts1', 'pc-exo-ts2']
+
+
+def axlou():
+    for slug in AXLOU_PAGES:
+        found = json.loads(get(f'https://axloutoth.sn/wp-json/wp/v2/pages?slug={slug}&_fields=link,content'))
+        for url, label in links(found[0]['content']['rendered']) if found else []:
+            if not url.split('?')[0].endswith('.pdf') or 'woocommerce' in url or 'axloutoth.sn' not in url:
+                continue
+            name = unquote(url.rsplit('/', 1)[-1])[:-4]
+            name = re.sub(r'[-_]*(www\.)?axloutoth\.sn_?', '', name, flags=re.I)
+            titre = ' '.join(re.sub(r'[-_]+', ' ', name).split())
+            f = fold(titre)
+            # Le nom du fichier dit la classe ; la page seulement à défaut.
+            if re.search(r'\bts ?\d|terminale|\btle\b', f):
+                niveau, classe = 'bac', 'Terminale'
+            elif re.search(r'\b1 ?s ?\d|\b1ere\b|\b1re\b', f):
+                niveau, classe = 'lycee', '1re'
+            elif re.search(r'\b2 ?nd|seconde', f):
+                niveau, classe = 'lycee', '2nde'
+            elif 'ts' in slug:
+                niveau, classe = 'bac', 'Terminale'
+            else:
+                niveau, classe = 'lycee', '2nde' if '2nd' in slug else '1re'
+            genre = ('corrige' if 'corrig' in f else 'sujet' if re.match(r'(devoir|composition)', f)
+                     else 'cours' if 'cours' in slug else 'exercices')
+            year = re.search(r'/uploads/(20\d\d)/', url)
+            add(url, f'{titre} · {classe} S (Axlou Toth)', niveau, 'physique-chimie' if slug.startswith('pc') else 'maths',
+                'Axlou Toth (axloutoth.sn)', genre, int(year[1]) if year else None, licence=AXLOU, dossier='axlou',
+                lien=found[0]['link'], description='Document d’Axlou Toth. L’année est celle de sa mise en ligne.')
+
+
+HAL_LICENCES = {'/by/4': 'CC BY 4.0', '/by-sa/4': 'CC BY-SA 4.0', '/zero/': 'CC0 1.0'}
+HAL_TYPES = {'ART': ('article', 'Recherche'), 'COUV': ('article', 'Recherche'), 'COMM': ('article', 'Recherche'),
+             'REPORT': ('article', 'Recherche'), 'THESE': ('these', 'Doctorat'), 'MEM': ('these', 'Master'), 'LECTURE': ('cours', 'Cours')}
+
+
+def hal_place(domains):
+    d = ' '.join(domains)
+    has = lambda rx: re.search(rx, d)
+    if has(r'shs\.(eco|gestion)|qfin'):
+        return 'Économie et gestion', 'economie-gestion'
+    if has(r'sdv\.(mhep|spee|can|imm|neu|mp|sp|mhep|ib)\b'):
+        return 'Santé', 'sante'
+    first = domains[0].split('.', 1)[1]
+    if first == 'shs':
+        matiere = 'histoire-geo' if has(r'shs\.(hist|geo)') else 'philosophie' if has(r'shs\.phil') else 'lettres'
+        return 'Lettres et sciences humaines', matiere
+    if first == 'sdv' and not has(r'sdv\.(sa|ee|ba|bv|bid|gen|bc)'):
+        return 'Santé', 'sante'
+    matiere = {'math': 'maths', 'info': 'informatique', 'phys': 'physique-chimie', 'chim': 'physique-chimie',
+               'sdv': 'svt', 'sde': 'svt', 'sdu': 'svt'}.get(first, 'sciences')
+    return 'Sciences', matiere
+
+
+def hal():
+    query = [('q', '*:*'), ('fq', 'structCountry_s:sn'), ('fq', r'licence_s:(*licenses\/by\/4* OR *licenses\/by-sa\/4* OR *zero*)'),
+             ('fq', 'submitType_s:file'), ('fq', 'language_s:fr'), ('rows', '400'), ('wt', 'json'), ('sort', 'producedDateY_i desc, halId_s asc'),
+             ('fl', 'halId_s,title_s,docType_s,domain_s,producedDateY_i,licence_s,fileMain_s,authFullName_s')]
+    docs = json.loads(get('https://api.archives-ouvertes.fr/search/?' + urlencode(query)))['response']['docs']
+    taken = {}
+    for x in docs:
+        licence = next((v for k, v in HAL_LICENCES.items() if k in x.get('licence_s', '')), None)
+        if x.get('docType_s') not in HAL_TYPES or not licence or not x.get('fileMain_s') or not x.get('producedDateY_i'):
+            continue
+        filiere, matiere = hal_place(x['domain_s'])
+        genre, cycle = HAL_TYPES[x['docType_s']]
+        if taken.get(filiere, 0) >= 25:
+            continue
+        taken[filiere] = taken.get(filiere, 0) + 1
+        authors = x.get('authFullName_s', [])
+        by = ', '.join(authors[:6]) + (' et autres' if len(authors) > 6 else '')
+        add(x['fileMain_s'], ' '.join(x['title_s'][0].split())[:220], 'universite', matiere, f"HAL ({x['halId_s']})", genre,
+            x['producedDateY_i'], filiere=filiere, cycle=cycle, licence=bysa(licence), dossier='hal', description=f'Par {by}.', lien=f"https://hal.science/{x['halId_s']}")
+
+
+STEG = (('informatique-de-gestion', 'Informatique de gestion'), ('sciences-economiques-et-sociales', 'Sciences économiques et sociales'),
+        ('scie-eco', 'Sciences économiques et sociales'), ('sciences-eco', 'Sciences économiques et sociales'), ('cmc', 'Communication'),
+        ('management', 'Management des organisations'), ('gestion-compt', 'Gestion comptable'), ('economie', 'Économie'))
+
+
+def clean_bac(e):
+    """Ce que le nom du fichier et la page de garde disent de plus que le lien de la source."""
+    name = fold(unquote(e['origine'].rsplit('/', 1)[-1])[:-4]).replace(' ', '-')
+    first = PdfReader(str(ROOT / e['fichier'])).pages[0].extract_text() or ''
+    titre = e['titre']
+    subject_name = titre.split(' · ')[1]
+
+    def rename(new, matiere=None):
+        nonlocal titre
+        titre = titre.replace(subject_name, new, 1)
+        if matiere:
+            e['matiere'] = matiere
+
+    if re.search(r'(^|-)lla(-|$)', name):
+        rename('Langue et littérature arabes', 'arabe')
+    elif 'canevas' in name:
+        e['genre'] = 'corrige'
+        titre = titre.replace('Sujet Bac', 'Canevas de correction Bac').replace('Corrigé Bac', 'Canevas de correction Bac')
+    elif e['matiere'] == 'economie-gestion' and 'STEG' in titre:
+        rename(next((label for key, label in STEG if key in name), subject_name))
+    elif e['matiere'] == 'physique-chimie' and 'F6' in titre:
+        rename('Chimie (travaux pratiques)' if '-tp-' in f'-{name}-' else 'Chimie' if 'chimie' in name else 'Physique')
+    elif e['matiere'] == 'civilisation' and ('commentaire' in name or 'dissertation' in name):
+        rename(f"{subject_name} ({'commentaire' if 'commentaire' in name else 'dissertation'})")
+    elif e['matiere'] == 'francais' and ('dissertation' in name or 'resume' in name):
+        rename(f"{subject_name} ({'dissertation' if 'dissertation' in name else 'résumé et discussion'})")
+    if name.startswith('francais-2025-2026-epreuve-principale'):
+        titre = titre.replace('série STIDD', 'série STEG')
+        e['serie'] = 'STEG'
+    # Session de remplacement : « AR » dans le code des épreuves d'arabe, ou écrite dans le corrigé.
+    if ' · remplacement' not in titre and (re.search(r'20\d\d\s?G[A-Z]\s?\d\d\s?AR\s?\d{4}', first) or 'SESSION DE REMPLACEMENT' in first
+                                           or (e['matiere'] == 'arabe' and name.endswith('lv2-arabe-1er-gr'))
+                                           or (e['matiere'] == 'arabe' and name.startswith('lv2-arabe-1er-gr'))):
+        titre = re.sub(r'((1er|2e) groupe)', r'\1 · remplacement', titre)
+    if name.startswith('fr-ln') or name.startswith('fr-l-n'):
+        # Deux sujets de français série L au 2e groupe 2026 (n° 1 et n° 2), dont l'un lié comme « L-AR ».
+        titre = titre.replace('série L-AR', 'série L') + f" · sujet n° {'1' if '1-2e' in name else '2'}"
+        e['serie'] = 'L'
+    if name == 'corrige-sc-phy-s1-1er-groupe-1':
+        titre += ' · autre version'
+    e['titre'] = titre
+
+
+# Titres des articles des Annales FLSH, relevés dans chaque PDF (scripts/titres-flsh.json).
+TITRES = json.loads((Path(__file__).parent / 'titres-flsh.json').read_text())
+
+
+def finalize(entries):
+    """Titres des articles, puis un seul document par titre : la version la plus récente de la source."""
+    for e in entries:
+        stem = Path(e['fichier']).stem
+        if 'FLSH' in e['source'] and stem in TITRES:
+            e['titre'] = TITRES[stem]
+    latest = {}
+    for e in sorted(entries, key=lambda e: (re.findall(r'/(20\d\d/\d\d)/', e.get('origine', '')), e['fichier'])):
+        latest[(e['niveau'], fold(e['titre']))] = e
+    keep = {e['id'] for e in latest.values()}
+    for e in entries:
+        if e['id'] not in keep:
+            print('  doublon écarté :', e['titre'], '|', e.get('origine', '').rsplit('/', 1)[-1])
+            (ROOT / e['fichier']).unlink(missing_ok=True)
+    entries[:] = [e for e in entries if e['id'] in keep]
+    for e in entries:
+        if e.get('corrige') and e['corrige'] not in keep:
+            del e['corrige']
+
+
 def fetch(d):
-    group = 'odb' if d['source'] == 'Office du Bac' else 'flsh'
+    group = d.get('dossier') or ('odb' if d['source'] == 'Office du Bac' else 'flsh')
     stem = re.sub(r'[^a-z0-9]+', '-', fold(unquote(d['url'].rsplit('/', 1)[-1])[:-4])).strip('-') or 'document'
     prefix = f"{d.get('annee', 'sans-annee')}-{stem}"
     path = ROOT / 'documents' / group / f'{prefix}.pdf'
+    path = path.with_name(f'{prefix[:90]}-{hashlib.sha1(d["url"].encode()).hexdigest()[:6]}.pdf') if group in ('hal', 'sesamath', 'axlou') else path
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         for attempt in (1, 2, 3):
             try:
-                with urlopen(Request(d['url'], headers={'User-Agent': UA}), timeout=90) as r:
+                with urlopen(Request(d['url'], headers={'User-Agent': 'catalogue-scolaire/1.0' if group == 'hal' else UA}), timeout=90) as r:
                     data = r.read()
                 break
             except Exception as e:
@@ -189,6 +396,8 @@ def fetch(d):
                 time.sleep(3 * attempt)
         if not data.startswith(b'%PDF-'):
             return d, None, 'pas un PDF'
+        if group in ('hal', 'axlou') and len(data) > 3_000_000:
+            return d, None, 'trop lourd (3 Mo au plus)'
         path.write_bytes(data)
         time.sleep(.3)
     try:
@@ -204,6 +413,10 @@ office_du_bac()
 for d in DOCS.values():
     d['licence'] = ODB
 flsh()
+sesamath()
+ifadem()
+hal()
+axlou()
 out, seen, failed = [], {}, []
 with concurrent.futures.ThreadPoolExecutor(3) as pool:
     for d, path, info in pool.map(fetch, list(DOCS.values())):
@@ -216,7 +429,7 @@ with concurrent.futures.ThreadPoolExecutor(3) as pool:
                 path.unlink()
             continue
         seen[data] = path
-        e = {k: v for k, v in d.items() if k not in ('url', 'pair')}
+        e = {k: v for k, v in d.items() if k not in ('url', 'pair', 'dossier')}
         e.update(id=f"{path.parent.name}-{path.stem}", fichier=str(path.relative_to(ROOT)), taille=len(data), pages=info,
                  origine=d['url'], prix={'gratuit': True}, publiePar='latsoukb', ajouteLe=time.strftime('%Y-%m-%d'))
         e['_pair'] = d.get('pair')
@@ -251,6 +464,10 @@ for e in out:
         e['titre'] = titre
         e['_pair'] = code
 
+for e in out:
+    if e['source'] == 'Office du Bac':
+        clean_bac(e)
+
 # Un sujet et son corrigé : reliés seulement quand il n'y a aucun doute (un de chaque).
 pairs = {}
 for e in out:
@@ -260,24 +477,12 @@ for p in pairs.values():
     if len(p.get('sujet', [])) == 1 and len(p.get('corrige', [])) == 1:
         p['sujet'][0]['corrige'] = p['corrige'][0]['id']
 
-# Les exemples écrits pour SeNote (catalogue.json) figurent aussi dans le grand catalogue.
-old = json.loads((ROOT / 'catalogue.json').read_text())
-for d in old['documents']:
-    e = {k: d[k] for k in ('id', 'titre', 'matiere', 'fichier', 'taille', 'pages', 'source', 'licence', 'prix', 'publiePar', 'ajouteLe', 'niveaux', 'exemple', 'description', 'duree') if k in d}
-    e.update(niveau='bfem' if '3e' in d['niveaux'] else 'college', genre='sujet' if d['type'] in ('devoir', 'annale') else 'fascicule', _pair=None)
-    out.append(e)
-    LABEL.setdefault(d['matiere'], next(m['libelle'] for m in old['matieres'] if m['id'] == d['matiere']))
-out = [e for e in out if e['id'] not in RETRAITS]
-
 out.sort(key=lambda e: (e['niveau'], e['matiere'], -e.get('annee', 0), e['titre'], e['id']))
 for e in out:
     e.pop('_pair', None)
-# Deux fichiers différents sous le même titre (nouvelle version publiée par la source) : numérotés.
-count = {}
-for e in sorted(out, key=lambda e: e['fichier']):
-    count[e['titre']] = count.get(e['titre'], 0) + 1
-    if count[e['titre']] > 1:
-        e['titre'] += f" ({count[e['titre']]})"
+finalize(out)
+for e in out:
+    e.setdefault('lien', e.get('origine'))
 used = {e['matiere'] for e in out}
 body = ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in out)
 (ROOT / 'catalogue-v2.json').write_text('{"majLe":"%s",\n"matieres":%s,\n"documents":[\n%s\n]}\n' % (

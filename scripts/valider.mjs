@@ -85,7 +85,7 @@ for (const [i, d] of (cat.documents || []).entries()) {
 
 // catalogue-v2.json : le grand catalogue (niveau, matière, année, sujet ou corrigé), lu par SeNote 2.03 et plus.
 const RANGS = ['cfee', 'college', 'bfem', 'lycee', 'bac', 'universite'];
-const GENRES = ['sujet', 'corrige', 'cours', 'fascicule', 'exercices', 'article'];
+const GENRES = ['sujet', 'corrige', 'cours', 'fascicule', 'exercices', 'article', 'these'];
 const big = JSON.parse(fs.readFileSync(path.join(root, 'catalogue-v2.json'), 'utf8'));
 const bigIds = new Set();
 for (const d of big.documents) {
@@ -100,6 +100,7 @@ for (const d of big.documents) {
   if (d.niveau === 'universite' && (!text(d.filiere) || !text(d.cycle))) err(w, 'filière et cycle obligatoires à l’université');
   if (d.corrige && !big.documents.some((x) => x.id === d.corrige && x.genre === 'corrige')) err(w, 'corrigé introuvable');
   if (!text(d.source)) err(w, 'SOURCE MANQUANTE');
+  if (!/^https:\/\/\S+$/.test(d.lien || '')) err(w, 'LIEN DE LA SOURCE MANQUANT');
   const lic = d.licence || {};
   if (!LICENCES[lic.type] || LICENCES[lic.type].some((c) => !text(lic[c]))) err(w, 'LICENCE MANQUANTE OU INCOMPLÈTE');
   if (d.prix?.gratuit !== true) err(w, 'seuls les documents gratuits sont publiés');
