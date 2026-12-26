@@ -6,7 +6,7 @@
 | Office du Baccalauréat (officedubac.sn) | Sujets et corrigés du bac | Source officielle. **Son site affiche « Tous droits réservés » : demander une confirmation écrite.** Retrait immédiat sur demande. |
 | Annales de la FLSH, UCAD (annalesflsh-ucad.sn) | Articles de recherche (pas des sujets d'examen) | CC BY 4.0, affichée sur le site |
 | Axlou Toth (axloutoth.sn) | Maths et PC, lycée et terminale S | **Autorisation reçue par SeNote en 2026**, à condition de mettre le lien de leur site sur chaque document. Conserver l'écrit. Les fichiers vendus en boutique ne sont pas pris. |
-| Sésamath (manuel.sesamath.net) | Manuels de maths, 6e à 2nde et une partie de CM2/1re (programme français) | GFDL et CC BY-SA |
+| Sésamath (manuel.sesamath.net) | Manuels de maths, CM1 à Première (programme français) | GFDL et CC BY-SA |
 | IFADEM Sénégal | Livrets de formation des enseignants du primaire | CC BY-SA 4.0, écrite dans chaque PDF |
 | HAL (hal.science) | Thèses, mémoires, articles liés au Sénégal | CC BY, BY-SA ou CC0, déclarée par les auteurs |
 

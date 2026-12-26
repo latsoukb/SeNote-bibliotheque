@@ -189,6 +189,12 @@ def sesamath():
         'cfee', 'maths', 'Sésamath', 'exercices', 2013, **more)
     add('https://manuel.sesamath.net/send_file.php?file=/files/ms1s_2015.pdf', 'Manuel de mathématiques Première S (Sésamath, 2015)',
         'lycee', 'maths', 'Sésamath', 'cours', 2015, **more)
+    page = 'https://manuel.sesamath.net/index.php?page=telechargement_cm1_2014'
+    for href in re.findall(r'href="([^"]+\.pdf)"', get(page)):
+        if re.search(r'cscm1|cahier', href, re.I) and not re.search(r'corr|sommaire|extrait', href, re.I):
+            add(urljoin(page, html.unescape(href)), 'Cahier de mathématiques CM1 (Sésamath, 2014)',
+                'elementaire', 'maths', 'Sésamath', 'exercices', 2014, lien=page, **more)
+            break
     # page, classe, niveau, année, motif du fichier de chapitre
     for page, classe, niveau, year, wanted, genre, suffix in (
             ('6e_2013', '6e', 'college', 2013, 'manuel_cours_', 'cours', ''),
@@ -220,9 +226,10 @@ def ifadem():
             ('4_Livret_SENEGAL_com_ecrite', 'Développer la communication écrite en français · livret IFADEM Sénégal 4', 'francais'),
             ('5_1_Livret_SENEGAL_utiliser_fr_ens_maths', 'Enseigner les mathématiques (1re partie) · livret IFADEM Sénégal 5/1', 'maths'),
             ('5_2_Livret_SENEGAL', 'Enseigner les mathématiques (2e partie) · livret IFADEM Sénégal 5/2', 'maths')):
-        add(base + name + '.pdf', titre, 'cfee', matiere, 'IFADEM et ministère de l’Éducation nationale du Sénégal', 'fascicule', 2016,
+        add(base + name + '.pdf', titre, 'universite', matiere, 'IFADEM et ministère de l’Éducation nationale du Sénégal', 'fascicule', 2016,
             licence=bysa('CC BY-SA 4.0'), dossier='ifadem',
-            description='Livret de formation des maîtres de l’élémentaire : utile pour comprendre le programme et préparer le CFEE.')
+            filiere='Sciences de l’éducation', cycle='Formation des enseignants',
+            description='Livret de formation des maîtres de l’élémentaire.')
 
 
 
@@ -377,6 +384,41 @@ def finalize(entries):
             del e['corrige']
 
 
+# Les séries écrites en tête de l'épreuve (« Séries : S1-S1A-S3 – Coef. 8 »).
+SERIE_TOKEN = re.compile(r"(?<![A-Z0-9])(L-AR|L['’]1|L1[ab]?|L2|LA|S1A|S2A|S[1-5]|STEG|STIDD|T1|T2|F6|L|S)(?![A-Z0-9])")
+
+
+def series_of_paper(e):
+    text = ' '.join((PdfReader(str(ROOT / e['fichier'])).pages[0].extract_text() or '').split())
+    found = []
+    for m in re.finditer(r'S[ée]ries?\s*:\s*(.{1,60}?)(?=[Cc]oef|E\.?-?mail|[EÉ]preuve|Dur[ée]e|OFFICE|$)', text):
+        for token in SERIE_TOKEN.findall(m[1]):
+            token = 'L1' if token in ('L1a', 'L1b') else token.replace('’', "'")
+            if token not in found:
+                found.append(token)
+    return ', '.join(found)
+
+
+def classer(e):
+    """La classe d'un document (CI à Terminale), et ses séries quand il les dit."""
+    titre, niveau = e['titre'], e['niveau']
+    if niveau == 'universite':
+        return
+    found = re.search(r'\b(CM1|CM2|6e|5e|4e|3e|Seconde|2nde S|1re S|Première S|Terminale S)\b', titre)
+    names = {'CM1': 'cm1', 'CM2': 'cm2', 'Seconde': '2nde', '2nde S': '2nde', '1re S': '1re', 'Première S': '1re', 'Terminale S': 'tle'}
+    e['classe'] = 'tle' if niveau == 'bac' else names.get(found[1], found[1]) if found else None
+    if not e['classe']:
+        raise SystemExit(f'classe introuvable : {titre}')
+    if e['source'].startswith('Axlou'):
+        group = re.search(r'\b(?:TS|1S)\s?([12])\b', titre)
+        if group and e['classe'] != '2nde':
+            e['serie'] = f'S{group[1]}'
+    if e['source'] == 'Office du Bac' and not e.get('serie'):
+        said = series_of_paper(e)
+        if said:
+            e['serie'] = said
+
+
 def fetch(d):
     group = d.get('dossier') or ('odb' if d['source'] == 'Office du Bac' else 'flsh')
     stem = re.sub(r'[^a-z0-9]+', '-', fold(unquote(d['url'].rsplit('/', 1)[-1])[:-4])).strip('-') or 'document'
@@ -482,6 +524,7 @@ for e in out:
     e.pop('_pair', None)
 finalize(out)
 for e in out:
+    classer(e)
     e.setdefault('lien', e.get('origine'))
 used = {e['matiere'] for e in out}
 body = ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in out)

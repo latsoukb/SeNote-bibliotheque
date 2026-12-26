@@ -84,7 +84,7 @@ for (const [i, d] of (cat.documents || []).entries()) {
 }
 
 // catalogue-v2.json : le grand catalogue (niveau, matière, année, sujet ou corrigé), lu par SeNote 2.03 et plus.
-const RANGS = ['cfee', 'college', 'bfem', 'lycee', 'bac', 'universite'];
+const RANGS = ['elementaire', 'cfee', 'college', 'bfem', 'lycee', 'bac', 'universite'];
 const GENRES = ['sujet', 'corrige', 'cours', 'fascicule', 'exercices', 'article', 'these'];
 const big = JSON.parse(fs.readFileSync(path.join(root, 'catalogue-v2.json'), 'utf8'));
 const bigIds = new Set();
@@ -94,6 +94,8 @@ for (const d of big.documents) {
   bigIds.add(d.id);
   if (!text(d.titre)) err(w, 'titre manquant');
   if (!RANGS.includes(d.niveau)) err(w, `niveau inconnu « ${d.niveau} »`);
+  const CLASSES = ['ci', 'cp', 'ce1', 'ce2', 'cm1', 'cm2', '6e', '5e', '4e', '3e', '2nde', '1re', 'tle'];
+  if (d.niveau !== 'universite' && !CLASSES.includes(d.classe)) err(w, `classe inconnue « ${d.classe} »`);
   if (!big.matieres[d.matiere]) err(w, `matière inconnue « ${d.matiere} »`);
   if (!GENRES.includes(d.genre)) err(w, `nature inconnue « ${d.genre} »`);
   if (d.annee !== undefined && !(d.annee >= 1990 && d.annee <= 2100)) err(w, 'année invalide');
