@@ -54,3 +54,10 @@ aussi `auteur` (du texte), `bareme` (`[{ "partie", "points" }]`), `duree` en min
 ce corrigé jusqu'à la copie rendue.
 
 Sources hébergées, et pourquoi : voir `EN-ATTENTE.md`.
+
+## Les dictées à écouter (`documents/dictees/`)
+
+`dictees.json` donne, pour chaque dictée, la classe, le texte (une phrase par ligne) et ses sons : `tout`, `phrases`,
+`groupes`. L'application n'affiche que les dictées complètes. `node scripts/valider.mjs` refuse un son absent ou oublié.
+Le texte a été relevé à l'écoute puis relu, le pack d'origine n'en contenant pas. Les sons nommés `-rNN` et les phrases
+sont découpés dans la lecture entière.

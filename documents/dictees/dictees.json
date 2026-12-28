@@ -1,0 +1,911 @@
+{
+ "version": 1,
+ "dictees": [
+  {
+   "id": "ci-01",
+   "classe": "ci",
+   "titre": "Dictée 1",
+   "texte": "Awa a un sac bleu.\nElle met son cahier dans le sac.\nElle va à l’école avec son frère.",
+   "sons": {
+    "tout": [
+     "ci-01.mp3"
+    ],
+    "phrases": [
+     "ci-01-p01.mp3",
+     "ci-01-p02.mp3",
+     "ci-01-p03.mp3"
+    ],
+    "groupes": [
+     "ci-01-p01-g01.mp3",
+     "ci-01-p01-g02.mp3",
+     "ci-01-p02-g01.mp3",
+     "ci-01-p02-g02.mp3",
+     "ci-01-p03-g01.mp3",
+     "ci-01-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ci-02",
+   "classe": "ci",
+   "titre": "Dictée 2",
+   "texte": "Le chat de Moussa dort sur le tapis.\nIl boit du lait dans un bol.\nPuis il joue dans la cour.",
+   "sons": {
+    "tout": [
+     "ci-02.mp3"
+    ],
+    "phrases": [
+     "ci-02-p01.mp3",
+     "ci-02-p02.mp3",
+     "ci-02-p03.mp3"
+    ],
+    "groupes": [
+     "ci-02-p01-g01.mp3",
+     "ci-02-p01-g02.mp3",
+     "ci-02-p01-g03.mp3",
+     "ci-02-p02-g01.mp3",
+     "ci-02-p02-g02.mp3",
+     "ci-02-p03-g01.mp3",
+     "ci-02-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ci-03",
+   "classe": "ci",
+   "titre": "Dictée 3",
+   "texte": "Fatou mange une mangue jaune.\nLa mangue est douce.\nElle donne un morceau à sa sœur.",
+   "sons": {
+    "tout": [
+     "ci-03.mp3"
+    ],
+    "phrases": [
+     "ci-03-p01.mp3",
+     "ci-03-p02.mp3",
+     "ci-03-p03.mp3"
+    ],
+    "groupes": [
+     "ci-03-p01-g01.mp3",
+     "ci-03-p01-g02.mp3",
+     "ci-03-p02-g01.mp3",
+     "ci-03-p03-g01.mp3",
+     "ci-03-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ci-04",
+   "classe": "ci",
+   "titre": "Dictée 4",
+   "texte": "La maîtresse écrit au tableau.\nLes élèves lisent les mots.\nIbrahima lève la main.",
+   "sons": {
+    "tout": [
+     "ci-04.mp3"
+    ],
+    "phrases": [
+     "ci-04-p01.mp3",
+     "ci-04-p02.mp3",
+     "ci-04-p03.mp3"
+    ],
+    "groupes": [
+     "ci-04-p01-g01.mp3",
+     "ci-04-p01-g02.mp3",
+     "ci-04-p02-g01.mp3",
+     "ci-04-p02-g02.mp3",
+     "ci-04-p03-g01.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ci-05",
+   "classe": "ci",
+   "titre": "Dictée 5",
+   "texte": "La pluie tombe sur le toit.\nLes enfants restent dans la maison.\nMaman ferme la porte.",
+   "sons": {
+    "tout": [
+     "ci-05.mp3"
+    ],
+    "phrases": [
+     "ci-05-p01.mp3",
+     "ci-05-p02.mp3",
+     "ci-05-p03.mp3"
+    ],
+    "groupes": [
+     "ci-05-p01-g01.mp3",
+     "ci-05-p01-g02.mp3",
+     "ci-05-p02-g01.mp3",
+     "ci-05-p02-g02.mp3",
+     "ci-05-p03-g01.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cp-01",
+   "classe": "cp",
+   "titre": "Dictée 1",
+   "texte": "Chaque matin, Ndèye prend son sac rouge.\nElle marche avec son amie Astou.\nLes deux filles arrivent à l’école avant la cloche.",
+   "sons": {
+    "tout": [
+     "cp-01.mp3"
+    ],
+    "phrases": [
+     "cp-01-p01.mp3",
+     "cp-01-p02.mp3",
+     "cp-01-p03.mp3"
+    ],
+    "groupes": [
+     "cp-01-p01-g01.mp3",
+     "cp-01-p01-g02.mp3",
+     "cp-01-p02-g01.mp3",
+     "cp-01-p02-g02.mp3",
+     "cp-01-p03-g01.mp3",
+     "cp-01-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cp-02",
+   "classe": "cp",
+   "titre": "Dictée 2",
+   "texte": "Au marché, papa achète des oranges et des bananes.\nMaman choisit des tomates bien rouges.\nLe vendeur met les fruits dans un panier.",
+   "sons": {
+    "tout": [
+     "cp-02.mp3"
+    ],
+    "phrases": [
+     "cp-02-p01.mp3",
+     "cp-02-p02.mp3",
+     "cp-02-p03.mp3"
+    ],
+    "groupes": [
+     "cp-02-p01-g01.mp3",
+     "cp-02-p01-g02.mp3",
+     "cp-02-p01-g03.mp3",
+     "cp-02-p02-g01.mp3",
+     "cp-02-p02-g02.mp3",
+     "cp-02-p03-g01.mp3",
+     "cp-02-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cp-03",
+   "classe": "cp",
+   "titre": "Dictée 3",
+   "texte": "Le petit bateau avance sur la mer.\nLes pêcheurs tirent le filet avec force.\nDes poissons brillent au soleil.",
+   "sons": {
+    "tout": [
+     "cp-03.mp3"
+    ],
+    "phrases": [
+     "cp-03-p01.mp3",
+     "cp-03-p02.mp3",
+     "cp-03-p03.mp3"
+    ],
+    "groupes": [
+     "cp-03-p01-g01.mp3",
+     "cp-03-p01-g02.mp3",
+     "cp-03-p02-g01.mp3",
+     "cp-03-p02-g02.mp3",
+     "cp-03-p03-g01.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cp-04",
+   "classe": "cp",
+   "titre": "Dictée 4",
+   "texte": "Les élèves arrosent les plantes du jardin.\nIls enlèvent les mauvaises herbes.\nBientôt, les fleurs vont ouvrir leurs pétales.",
+   "sons": {
+    "tout": [
+     "cp-04.mp3"
+    ],
+    "phrases": [
+     "cp-04-p01.mp3",
+     "cp-04-p02.mp3",
+     "cp-04-p03.mp3"
+    ],
+    "groupes": [
+     "cp-04-p01-g01.mp3",
+     "cp-04-p01-g02.mp3",
+     "cp-04-p02-g01.mp3",
+     "cp-04-p03-g01.mp3",
+     "cp-04-p03-g02.mp3",
+     "cp-04-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cp-05",
+   "classe": "cp",
+   "titre": "Dictée 5",
+   "texte": "Samedi, les enfants ont dansé sous le grand arbre.\nLes femmes ont préparé du riz et du poisson.\nTout le village était joyeux.",
+   "sons": {
+    "tout": [
+     "cp-05.mp3"
+    ],
+    "phrases": [
+     "cp-05-p01.mp3",
+     "cp-05-p02.mp3",
+     "cp-05-p03.mp3"
+    ],
+    "groupes": [
+     "cp-05-p01-g01.mp3",
+     "cp-05-p01-g02.mp3",
+     "cp-05-p01-g03.mp3",
+     "cp-05-p02-g01.mp3",
+     "cp-05-p02-g02.mp3",
+     "cp-05-p03-g01.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce1-01",
+   "classe": "ce1",
+   "titre": "Dictée 1",
+   "texte": "Dans la bibliothèque de l’école, Mariama choisit un livre d’images.\nElle s’assied près de la fenêtre et commence à lire.\nSon histoire parle d’un lion courageux qui protège les animaux de la savane.",
+   "sons": {
+    "tout": [
+     "ce1-01.mp3"
+    ],
+    "phrases": [
+     "ce1-01-p01.mp3",
+     "ce1-01-p02.mp3",
+     "ce1-01-p03.mp3"
+    ],
+    "groupes": [
+     "ce1-01-p01-g01.mp3",
+     "ce1-01-p01-g02.mp3",
+     "ce1-01-p02-g01.mp3",
+     "ce1-01-p02-g02.mp3",
+     "ce1-01-p02-g03.mp3",
+     "ce1-01-p03-g01.mp3",
+     "ce1-01-p03-g02.mp3",
+     "ce1-01-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce1-02",
+   "classe": "ce1",
+   "titre": "Dictée 2",
+   "texte": "Pendant l’hivernage, de gros nuages couvraient le ciel de Thiès.\nLa pluie remplissait les rues et les enfants sautaient dans les flaques.\nAprès l’orage, une odeur de terre mouillée flottait dans l’air.",
+   "sons": {
+    "tout": [
+     "ce1-02.mp3"
+    ],
+    "phrases": [
+     "ce1-02-p01.mp3",
+     "ce1-02-p02.mp3",
+     "ce1-02-p03.mp3"
+    ],
+    "groupes": [
+     "ce1-02-p01-g01.mp3",
+     "ce1-02-p01-g02.mp3",
+     "ce1-02-p01-g03.mp3",
+     "ce1-02-p02-g01.mp3",
+     "ce1-02-p02-g02.mp3",
+     "ce1-02-p02-g03.mp3",
+     "ce1-02-p03-g01.mp3",
+     "ce1-02-p03-g02.mp3",
+     "ce1-02-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce1-03",
+   "classe": "ce1",
+   "titre": "Dictée 3",
+   "texte": "Le vieux baobab se dresse au milieu du village.\nSon tronc énorme donne une ombre fraîche aux voyageurs fatigués.\nLe soir, les anciens racontent des histoires sous ses branches.",
+   "sons": {
+    "tout": [
+     "ce1-03.mp3"
+    ],
+    "phrases": [
+     "ce1-03-p01.mp3",
+     "ce1-03-p02.mp3",
+     "ce1-03-p03.mp3"
+    ],
+    "groupes": [
+     "ce1-03-p01-g01.mp3",
+     "ce1-03-p01-g02.mp3",
+     "ce1-03-p02-g01.mp3",
+     "ce1-03-p02-g02.mp3",
+     "ce1-03-p02-g03.mp3",
+     "ce1-03-p03-g01.mp3",
+     "ce1-03-p03-g02.mp3",
+     "ce1-03-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce1-04",
+   "classe": "ce1",
+   "titre": "Dictée 4",
+   "texte": "Dimanche, l’équipe de notre quartier a gagné le match.\nOusmane a marqué le premier but, puis son ami Cheikh a doublé la marque.\nLes supporters ont chanté jusqu’à la tombée de la nuit.",
+   "sons": {
+    "tout": [
+     "ce1-04.mp3"
+    ],
+    "phrases": [
+     "ce1-04-p01.mp3",
+     "ce1-04-p02.mp3",
+     "ce1-04-p03.mp3"
+    ],
+    "groupes": [
+     "ce1-04-p01-g01.mp3",
+     "ce1-04-p01-g02.mp3",
+     "ce1-04-p01-g03.mp3",
+     "ce1-04-p02-g01.mp3",
+     "ce1-04-p02-g02.mp3",
+     "ce1-04-p02-g03.mp3",
+     "ce1-04-p02-g04.mp3",
+     "ce1-04-p03-g01.mp3",
+     "ce1-04-p03-g02.mp3",
+     "ce1-04-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce1-05",
+   "classe": "ce1",
+   "titre": "Dictée 5",
+   "texte": "Les paysans récoltent le mil sous un soleil ardent.\nLes femmes portent les gerbes jusqu’au grenier du village.\nCette année, la récolte sera abondante et chaque famille aura de quoi manger.",
+   "sons": {
+    "tout": [
+     "ce1-05.mp3"
+    ],
+    "phrases": [
+     "ce1-05-p01.mp3",
+     "ce1-05-p02.mp3",
+     "ce1-05-p03.mp3"
+    ],
+    "groupes": [
+     "ce1-05-p01-g01.mp3",
+     "ce1-05-p01-g02.mp3",
+     "ce1-05-p02-g01.mp3",
+     "ce1-05-p02-g02.mp3",
+     "ce1-05-p03-g01.mp3",
+     "ce1-05-p03-g02.mp3",
+     "ce1-05-p03-g03.mp3",
+     "ce1-05-p03-g04.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce2-01",
+   "classe": "ce2",
+   "titre": "Dictée 1",
+   "texte": "Pendant les vacances, nous avons pris le car pour Saint-Louis.\nNous avons traversé le pont Faidherbe et visité les vieilles maisons colorées.\nLe soir, les pêcheurs rentraient au port avec leurs filets pleins de poissons.",
+   "sons": {
+    "tout": [
+     "ce2-01.mp3"
+    ],
+    "phrases": [
+     "ce2-01-p01.mp3",
+     "ce2-01-p02.mp3",
+     "ce2-01-p03.mp3"
+    ],
+    "groupes": [
+     "ce2-01-p01-g01.mp3",
+     "ce2-01-p01-g02.mp3",
+     "ce2-01-p01-g03.mp3",
+     "ce2-01-p02-g01.mp3",
+     "ce2-01-p02-g02.mp3",
+     "ce2-01-p02-g03.mp3",
+     "ce2-01-p03-g01.mp3",
+     "ce2-01-p03-g02.mp3",
+     "ce2-01-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce2-02",
+   "classe": "ce2",
+   "titre": "Dictée 2",
+   "texte": "Sur la plage de Yoff, une tortue de mer vient pondre ses œufs dans le sable chaud.\nElle creuse un trou profond avec ses pattes arrière, puis elle retourne lentement vers les vagues.\nLes enfants doivent protéger ce lieu fragile.",
+   "sons": {
+    "tout": [
+     "ce2-02.mp3"
+    ],
+    "phrases": [
+     "ce2-02-p01.mp3",
+     "ce2-02-p02.mp3",
+     "ce2-02-p03.mp3"
+    ],
+    "groupes": [
+     "ce2-02-p01-g01.mp3",
+     "ce2-02-p01-g02.mp3",
+     "ce2-02-p01-g03.mp3",
+     "ce2-02-p01-g04.mp3",
+     "ce2-02-p02-g01.mp3",
+     "ce2-02-p02-g02.mp3",
+     "ce2-02-p02-g03.mp3",
+     "ce2-02-p02-g04.mp3",
+     "ce2-02-p03-g01.mp3",
+     "ce2-02-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce2-03",
+   "classe": "ce2",
+   "titre": "Dictée 3",
+   "texte": "Dans son atelier, le forgeron chauffe le fer jusqu’à ce qu’il devienne rouge.\nIl le frappe avec un marteau pour fabriquer des houes et des couteaux.\nSon travail demande de la force, de la patience et beaucoup d’habileté.",
+   "sons": {
+    "tout": [
+     "ce2-03.mp3"
+    ],
+    "phrases": [
+     "ce2-03-p01.mp3",
+     "ce2-03-p02.mp3",
+     "ce2-03-p03.mp3"
+    ],
+    "groupes": [
+     "ce2-03-p01-g01.mp3",
+     "ce2-03-p01-g02.mp3",
+     "ce2-03-p01-g03.mp3",
+     "ce2-03-p02-g01.mp3",
+     "ce2-03-p02-g02.mp3",
+     "ce2-03-p02-g03.mp3",
+     "ce2-03-p03-g01.mp3",
+     "ce2-03-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce2-04",
+   "classe": "ce2",
+   "titre": "Dictée 4",
+   "texte": "Chère grand-mère, je t’écrirai une longue lettre pendant les vacances.\nJe te raconterai mes progrès à l’école et les jeux que je partage avec mes cousins.\nJ’espère que tu viendras bientôt nous rendre visite à Dakar.",
+   "sons": {
+    "tout": [
+     "ce2-04.mp3"
+    ],
+    "phrases": [
+     "ce2-04-p01.mp3",
+     "ce2-04-p02.mp3",
+     "ce2-04-p03.mp3"
+    ],
+    "groupes": [
+     "ce2-04-p01-g01.mp3",
+     "ce2-04-p01-g02.mp3",
+     "ce2-04-p01-g03.mp3",
+     "ce2-04-p02-g01.mp3",
+     "ce2-04-p02-g02.mp3",
+     "ce2-04-p02-g03.mp3",
+     "ce2-04-p03-g01.mp3",
+     "ce2-04-p03-g02.mp3"
+    ]
+   }
+  },
+  {
+   "id": "ce2-05",
+   "classe": "ce2",
+   "titre": "Dictée 5",
+   "texte": "En Casamance, les manguiers chargés de fruits bordent les routes rouges.\nLes enfants ramassent les mangues tombées pendant la nuit et les partagent avec leurs voisins.\nCertaines familles les vendent au marché pour acheter des cahiers et des crayons.",
+   "sons": {
+    "tout": [
+     "ce2-05.mp3"
+    ],
+    "phrases": [
+     "ce2-05-p01.mp3",
+     "ce2-05-p02.mp3",
+     "ce2-05-p03.mp3"
+    ],
+    "groupes": [
+     "ce2-05-p01-g01.mp3",
+     "ce2-05-p01-g02.mp3",
+     "ce2-05-p01-g03.mp3",
+     "ce2-05-p02-g01.mp3",
+     "ce2-05-p02-g02.mp3",
+     "ce2-05-p02-g03.mp3",
+     "ce2-05-p03-g01.mp3",
+     "ce2-05-p03-g02.mp3",
+     "ce2-05-p03-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm1-01",
+   "classe": "cm1",
+   "titre": "Dictée 1",
+   "texte": "Le phare des Mamelles guide les bateaux qui approchent de Dakar pendant la nuit.\nSa lumière tourne lentement au-dessus de l’océan et avertit les marins des rochers dangereux.\nDepuis la colline, on aperçoit la ville, les îles et l’immensité de la mer.\nLes gardiens vérifient chaque soir les lampes et les batteries.\nGrâce à leur vigilance, les navires peuvent rejoindre le port en sécurité, même lorsque le vent soulève de grandes vagues.",
+   "sons": {
+    "tout": [
+     "cm1-01.mp3"
+    ],
+    "phrases": [
+     "cm1-01-p01.mp3",
+     "cm1-01-p02.mp3",
+     "cm1-01-p03.mp3",
+     "cm1-01-p04.mp3",
+     "cm1-01-p05.mp3"
+    ],
+    "groupes": [
+     "cm1-01-p01-g01.mp3",
+     "cm1-01-p01-g02.mp3",
+     "cm1-01-p01-g03.mp3",
+     "cm1-01-p02-g01.mp3",
+     "cm1-01-p02-g02.mp3",
+     "cm1-01-p02-g03.mp3",
+     "cm1-01-p03-g01.mp3",
+     "cm1-01-p03-g02.mp3",
+     "cm1-01-p03-g03.mp3",
+     "cm1-01-p03-g04.mp3",
+     "cm1-01-p04-g01.mp3",
+     "cm1-01-p04-g02.mp3",
+     "cm1-01-p05-g01.mp3",
+     "cm1-01-p05-g02.mp3",
+     "cm1-01-p05-g03.mp3",
+     "cm1-01-p05-g04.mp3",
+     "cm1-01-p05-g05.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm1-02",
+   "classe": "cm1",
+   "titre": "Dictée 2",
+   "texte": "Quand la maison de la voisine a été inondée, les jeunes du quartier sont venus l’aider.\nIls ont transporté les meubles, nettoyé les pièces et partagé leur repas.\nCette solidarité a montré que personne ne doit affronter seul les moments difficiles.\nLe lendemain, la voisine a remercié chacun avec un sourire ému.\nLes enfants ont compris qu’un petit geste, accompli ensemble, peut changer une journée entière.",
+   "sons": {
+    "tout": [
+     "cm1-02.mp3"
+    ],
+    "phrases": [
+     "cm1-02-p01.mp3",
+     "cm1-02-p02.mp3",
+     "cm1-02-p03.mp3",
+     "cm1-02-p04.mp3",
+     "cm1-02-p05.mp3"
+    ],
+    "groupes": [
+     "cm1-02-p01-g01.mp3",
+     "cm1-02-p01-g02.mp3",
+     "cm1-02-p01-g03.mp3",
+     "cm1-02-p01-g04.mp3",
+     "cm1-02-p02-g01.mp3",
+     "cm1-02-p02-g02.mp3",
+     "cm1-02-p02-g03.mp3",
+     "cm1-02-p03-g01.mp3",
+     "cm1-02-p03-g02.mp3",
+     "cm1-02-p03-g03.mp3",
+     "cm1-02-p04-g01.mp3",
+     "cm1-02-p04-g02.mp3",
+     "cm1-02-p04-g03.mp3",
+     "cm1-02-p05-g01.mp3",
+     "cm1-02-p05-g02.mp3",
+     "cm1-02-p05-g03.mp3",
+     "cm1-02-p05-g04.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm1-03",
+   "classe": "cm1",
+   "titre": "Dictée 3",
+   "texte": "Le fleuve Sénégal traverse des terres sèches avant de se jeter dans l’océan Atlantique.\nSes eaux permettent d’irriguer les champs de riz et de maïs.\nCependant, les habitants doivent protéger ses berges pour éviter l’érosion et la pollution.\nLes pêcheurs y attrapent des poissons qu’ils vendent dans les villages voisins.\nChacun doit donc éviter de jeter des déchets dans cette eau précieuse.",
+   "sons": {
+    "tout": [
+     "cm1-03.mp3"
+    ],
+    "phrases": [
+     "cm1-03-p01.mp3",
+     "cm1-03-p02.mp3",
+     "cm1-03-p03.mp3",
+     "cm1-03-p04.mp3",
+     "cm1-03-p05.mp3"
+    ],
+    "groupes": [
+     "cm1-03-p01-g01.mp3",
+     "cm1-03-p01-g02.mp3",
+     "cm1-03-p01-g03.mp3",
+     "cm1-03-p02-g01.mp3",
+     "cm1-03-p02-g02.mp3",
+     "cm1-03-p03-g01.mp3",
+     "cm1-03-p03-g02.mp3",
+     "cm1-03-p03-g03.mp3",
+     "cm1-03-p03-g04.mp3",
+     "cm1-03-p04-g01.mp3",
+     "cm1-03-p04-g02.mp3",
+     "cm1-03-p04-g03.mp3",
+     "cm1-03-p05-g01.mp3",
+     "cm1-03-p05-g02.mp3",
+     "cm1-03-p05-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm1-04",
+   "classe": "cm1",
+   "titre": "Dictée 4",
+   "texte": "Dans l’atelier de sa tante, Astou apprend à coudre des boubous colorés.\nElle mesure le tissu, trace les lignes à la craie, puis guide l’étoffe sous l’aiguille de la machine.\nChaque vêtement terminé est repassé avec soin avant d’être livré à la cliente.\nParfois, une cliente demande une broderie particulière autour du cou.\nAstou écoute attentivement, dessine le motif, puis choisit des fils aux couleurs assorties.",
+   "sons": {
+    "tout": [
+     "cm1-04.mp3"
+    ],
+    "phrases": [
+     "cm1-04-p01.mp3",
+     "cm1-04-p02.mp3",
+     "cm1-04-p03.mp3",
+     "cm1-04-p04.mp3",
+     "cm1-04-p05.mp3"
+    ],
+    "groupes": [
+     "cm1-04-p01-g01.mp3",
+     "cm1-04-p01-g02.mp3",
+     "cm1-04-p01-g03.mp3",
+     "cm1-04-p02-g01.mp3",
+     "cm1-04-p02-g02.mp3",
+     "cm1-04-p02-g03.mp3",
+     "cm1-04-p02-g04.mp3",
+     "cm1-04-p03-g01.mp3",
+     "cm1-04-p03-g02.mp3",
+     "cm1-04-p03-g03.mp3",
+     "cm1-04-p04-g01.mp3",
+     "cm1-04-p04-g02.mp3",
+     "cm1-04-p04-g03.mp3",
+     "cm1-04-p05-g01.mp3",
+     "cm1-04-p05-g02.mp3",
+     "cm1-04-p05-g03.mp3",
+     "cm1-04-p05-g04.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm1-05",
+   "classe": "cm1",
+   "titre": "Dictée 5",
+   "texte": "Au début de la saison sèche, les hirondelles revenaient par centaines autour du lac.\nElles volaient au ras de l’eau pour attraper les insectes.\nCette année, les élèves ont compté les oiseaux et noté leurs observations dans un carnet de sciences.\nIls ont découvert que les hirondelles parcourent de très longues distances.\nLeur retour annonce une nouvelle saison et rappelle l’importance de protéger les zones humides.",
+   "sons": {
+    "tout": [
+     "cm1-05.mp3"
+    ],
+    "phrases": [
+     "cm1-05-p01.mp3",
+     "cm1-05-p02.mp3",
+     "cm1-05-p03.mp3",
+     "cm1-05-p04.mp3",
+     "cm1-05-p05.mp3"
+    ],
+    "groupes": [
+     "cm1-05-p01-g01.mp3",
+     "cm1-05-p01-g02.mp3",
+     "cm1-05-p01-g03.mp3",
+     "cm1-05-p02-g01.mp3",
+     "cm1-05-p02-g02.mp3",
+     "cm1-05-p03-g01.mp3",
+     "cm1-05-p03-g02.mp3",
+     "cm1-05-p03-g03.mp3",
+     "cm1-05-p03-g04.mp3",
+     "cm1-05-p04-g01.mp3",
+     "cm1-05-p04-g02.mp3",
+     "cm1-05-p05-g01.mp3",
+     "cm1-05-p05-g02.mp3",
+     "cm1-05-p05-g03.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm2-01",
+   "classe": "cm2",
+   "titre": "Dictée 1",
+   "texte": "À l’aube, les pirogues quittent la plage de Mbour pendant que les femmes préparent les paniers.\nLorsque les pêcheurs reviennent, les poissons sont triés, pesés, puis vendus aux mareyeuses.\nUne partie de la pêche sera séchée au soleil afin d’être conservée plus longtemps.\nLes enfants observent les gestes précis des adultes et apprennent les noms des différentes espèces.\nCe métier, transmis de génération en génération, fait vivre de nombreuses familles, mais il dépend de la richesse de la mer.",
+   "sons": {
+    "tout": [
+     "cm2-01.mp3"
+    ],
+    "phrases": [
+     "cm2-01-p01.mp3",
+     "cm2-01-p02.mp3",
+     "cm2-01-p03.mp3",
+     "cm2-01-p04.mp3",
+     "cm2-01-p05.mp3"
+    ],
+    "groupes": [
+     "cm2-01-p01-g01.mp3",
+     "cm2-01-p01-g02.mp3",
+     "cm2-01-p01-g03.mp3",
+     "cm2-01-p01-g04.mp3",
+     "cm2-01-p02-g01.mp3",
+     "cm2-01-p02-g02.mp3",
+     "cm2-01-p02-g03.mp3",
+     "cm2-01-p02-g04.mp3",
+     "cm2-01-p03-g01.mp3",
+     "cm2-01-p03-g02.mp3",
+     "cm2-01-p03-g03.mp3",
+     "cm2-01-p04-g01.mp3",
+     "cm2-01-p04-g02.mp3",
+     "cm2-01-p04-g03.mp3",
+     "cm2-01-p05-g01.mp3",
+     "cm2-01-p05-g02.mp3",
+     "cm2-01-p05-g03.mp3",
+     "cm2-01-p05-g04.mp3",
+     "cm2-01-p05-g05.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm2-02",
+   "classe": "cm2",
+   "titre": "Dictée 2",
+   "texte": "Si notre école recevait davantage de livres, chaque élève pourrait lire une histoire différente chaque semaine.\nNous aménagerions un coin tranquille sous les arbres et les plus grands aideraient les petits à déchiffrer les mots difficiles.\nLa lecture deviendrait alors un plaisir partagé par tous.\nLes parents pourraient aussi venir raconter des contes ou présenter leur métier.\nAinsi, l’école deviendrait un lieu où le savoir circule entre les générations et où chaque enfant trouve une raison d’aimer apprendre.",
+   "sons": {
+    "tout": [
+     "cm2-02.mp3"
+    ],
+    "phrases": [
+     "cm2-02-p01.mp3",
+     "cm2-02-p02.mp3",
+     "cm2-02-p03.mp3",
+     "cm2-02-p04.mp3",
+     "cm2-02-p05.mp3"
+    ],
+    "groupes": [
+     "cm2-02-p01-g01.mp3",
+     "cm2-02-p01-g02.mp3",
+     "cm2-02-p01-g03.mp3",
+     "cm2-02-p01-g04.mp3",
+     "cm2-02-p02-g01.mp3",
+     "cm2-02-p02-g02.mp3",
+     "cm2-02-p02-g03.mp3",
+     "cm2-02-p02-g04.mp3",
+     "cm2-02-p03-g01.mp3",
+     "cm2-02-p03-g02.mp3",
+     "cm2-02-p04-g01.mp3",
+     "cm2-02-p04-g02.mp3",
+     "cm2-02-p04-g03.mp3",
+     "cm2-02-p05-g01.mp3",
+     "cm2-02-p05-g02.mp3",
+     "cm2-02-p05-g03.mp3",
+     "cm2-02-p05-g04.mp3",
+     "cm2-02-p05-g05.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm2-03",
+   "classe": "cm2",
+   "titre": "Dictée 3",
+   "texte": "Autour du lac Rose, les travailleurs récoltent le sel déposé au fond de l’eau.\nIls le chargent dans des pirogues, puis le laissent sécher en tas blancs sur la rive.\nCe travail pénible exige de protéger la peau contre le soleil et la saumure.\nAprès le séchage, le sel est mis en sac et transporté vers les marchés.\nLes acheteurs l’utilisent pour conserver le poisson et assaisonner les repas, sans toujours connaître l’effort nécessaire à sa récolte.",
+   "sons": {
+    "tout": [
+     "cm2-03.mp3"
+    ],
+    "phrases": [
+     "cm2-03-p01.mp3",
+     "cm2-03-p02.mp3",
+     "cm2-03-p03.mp3",
+     "cm2-03-p04.mp3",
+     "cm2-03-p05.mp3"
+    ],
+    "groupes": [
+     "cm2-03-p01-g01.mp3",
+     "cm2-03-p01-g02.mp3",
+     "cm2-03-p01-r10.mp3",
+     "cm2-03-p02-g01.mp3",
+     "cm2-03-p02-r07.mp3",
+     "cm2-03-p02-g03.mp3",
+     "cm2-03-p03-g01.mp3",
+     "cm2-03-p03-g02.mp3",
+     "cm2-03-p03-g03.mp3",
+     "cm2-03-p04-g01.mp3",
+     "cm2-03-p04-g02.mp3",
+     "cm2-03-p04-g03.mp3",
+     "cm2-03-p05-g01.mp3",
+     "cm2-03-p05-g02.mp3",
+     "cm2-03-p05-r13.mp3",
+     "cm2-03-p05-g04.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm2-04",
+   "classe": "cm2",
+   "titre": "Dictée 4",
+   "texte": "La griotte connaît l’histoire des familles qu’elle chante lors des cérémonies.\nSa voix puissante rappelle les ancêtres, les alliances et les événements importants du village.\nEn l’écoutant, les enfants découvrent que la parole peut conserver la mémoire d’un peuple.\nLorsqu’elle chante, les femmes répondent en chœur et frappent doucement dans leurs mains.\nLes paroles, parfois anciennes, sont adaptées aux événements du jour, afin que chacun se sente concerné par le récit.",
+   "sons": {
+    "tout": [
+     "cm2-04.mp3"
+    ],
+    "phrases": [
+     "cm2-04-p01.mp3",
+     "cm2-04-p02.mp3",
+     "cm2-04-p03.mp3",
+     "cm2-04-p04.mp3",
+     "cm2-04-p05.mp3"
+    ],
+    "groupes": [
+     "cm2-04-p01-g01.mp3",
+     "cm2-04-p01-g02.mp3",
+     "cm2-04-p02-g01.mp3",
+     "cm2-04-p02-r07.mp3",
+     "cm2-04-p02-g03.mp3",
+     "cm2-04-p03-g01.mp3",
+     "cm2-04-p03-g02.mp3",
+     "cm2-04-p03-g03.mp3",
+     "cm2-04-p03-g04.mp3",
+     "cm2-04-p04-g01.mp3",
+     "cm2-04-p04-r04.mp3",
+     "cm2-04-p04-g03.mp3",
+     "cm2-04-p05-g01.mp3",
+     "cm2-04-p05-g02.mp3",
+     "cm2-04-p05-g03.mp3",
+     "cm2-04-p05-g04.mp3",
+     "cm2-04-p05-g05.mp3"
+    ]
+   }
+  },
+  {
+   "id": "cm2-05",
+   "classe": "cm2",
+   "titre": "Dictée 5",
+   "texte": "Protégeons la mangrove, car ses racines abritent les jeunes poissons et empêchent la mer d’envahir les terres.\nNe coupons pas les palétuviers sans les remplacer.\nEn plantant de nouveaux arbres, nous préserverons la pêche et la vie des villages côtiers.\nLes élèves de notre école ont déjà planté des centaines de jeunes pousses.\nIls les surveillent chaque mois, car une mangrove détruite met de longues années à retrouver son équilibre.",
+   "sons": {
+    "tout": [
+     "cm2-05.mp3"
+    ],
+    "phrases": [
+     "cm2-05-p01.mp3",
+     "cm2-05-p02.mp3",
+     "cm2-05-p03.mp3",
+     "cm2-05-p04.mp3",
+     "cm2-05-p05.mp3"
+    ],
+    "groupes": [
+     "cm2-05-p01-g01.mp3",
+     "cm2-05-p01-g02.mp3",
+     "cm2-05-p01-g03.mp3",
+     "cm2-05-p01-g04.mp3",
+     "cm2-05-p02-g01.mp3",
+     "cm2-05-p02-g02.mp3",
+     "cm2-05-p03-g01.mp3",
+     "cm2-05-p03-g02.mp3",
+     "cm2-05-p03-g03.mp3",
+     "cm2-05-p04-r01.mp3",
+     "cm2-05-p04-g02.mp3",
+     "cm2-05-p04-g03.mp3",
+     "cm2-05-p05-r01.mp3",
+     "cm2-05-p05-g02.mp3",
+     "cm2-05-p05-g03.mp3",
+     "cm2-05-p05-g04.mp3"
+    ]
+   }
+  },
+  {
+   "id": "6e-01",
+   "classe": "6e",
+   "titre": "Dictée 1",
+   "texte": "En arrivant à Gorée, les élèves ont d’abord été frappés par le calme des ruelles.\nPourtant, cette petite île garde la mémoire douloureuse de la traite des esclaves.\nEn visitant la Maison des Esclaves, ils ont compris pourquoi il faut transmettre cette histoire aux générations futures.\nIls ont ensuite rédigé un compte rendu dans lequel chacun a exprimé ce qu’il avait ressenti.\nLeur professeur leur a rappelé que connaître le passé permet de défendre la dignité humaine et de refuser toutes les formes d’injustice.",
+   "sons": {
+    "tout": [
+     "6e-01.mp3"
+    ],
+    "phrases": [
+     "6e-01-p01.mp3",
+     "6e-01-p02.mp3",
+     "6e-01-p03.mp3",
+     "6e-01-p04.mp3",
+     "6e-01-p05.mp3"
+    ],
+    "groupes": [
+     "6e-01-p01-g01.mp3",
+     "6e-01-p01-g02.mp3",
+     "6e-01-p01-g03.mp3",
+     "6e-01-p02-r01.mp3",
+     "6e-01-p02-g02.mp3",
+     "6e-01-p02-g03.mp3",
+     "6e-01-p03-g01.mp3",
+     "6e-01-p03-g02.mp3",
+     "6e-01-p03-g03.mp3",
+     "6e-01-p04-g01.mp3",
+     "6e-01-p04-g02.mp3",
+     "6e-01-p04-g03.mp3",
+     "6e-01-p05-g01.mp3",
+     "6e-01-p05-g02.mp3",
+     "6e-01-p05-r13.mp3"
+    ]
+   }
+  }
+ ]
+}

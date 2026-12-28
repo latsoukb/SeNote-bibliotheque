@@ -132,6 +132,27 @@ for (const f of fs.readdirSync(path.join(root, 'documents'), { recursive: true }
   if (String(f).endsWith('.pdf') && !declared.has(`documents/${f}`)) err('documents/', `fichier hors catalogue : ${f}`);
 }
 
+// Dictées : complètes, sons présents, aucun fichier oublié.
+const dossier = path.join(root, 'documents/dictees');
+if (fs.existsSync(dossier)) {
+  const { dictees } = JSON.parse(fs.readFileSync(path.join(dossier, 'dictees.json'), 'utf8'));
+  const vus = new Set();
+  for (const d of dictees) {
+    if (!text(d.texte) || !text(d.titre) || !text(d.classe)) err(`dictée ${d.id}`, 'texte, titre ou classe manquant');
+    for (const lecture of ['tout', 'phrases', 'groupes']) {
+      const sons = d.sons?.[lecture] || [];
+      if (!sons.length) err(`dictée ${d.id}`, `aucun son « ${lecture} »`);
+      for (const f of sons) {
+        vus.add(f);
+        if (!/^[\w-]+\.mp3$/.test(f) || !fs.existsSync(path.join(dossier, f))) err(`dictée ${d.id}`, `son absent : ${f}`);
+      }
+    }
+    if (d.sons?.phrases?.length !== d.texte.split('\n').length) err(`dictée ${d.id}`, 'autant de sons que de phrases attendu');
+  }
+  for (const f of fs.readdirSync(dossier)) if (f.endsWith('.mp3') && !vus.has(f)) err('dictées', `son non utilisé : ${f}`);
+  console.log(`✓ ${dictees.length} dictée(s) lue(s).`);
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} erreur(s) :\n- ${errors.join('\n- ')}`);
   process.exit(1);
