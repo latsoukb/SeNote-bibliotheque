@@ -48,4 +48,9 @@ Lu par SeNote 2.03 et plus ; `catalogue.json` reste pour les versions plus ancie
 `python3 scripts/importer.py` (ne pas le modifier à la main : ajouter la source autorisée au script).
 Pour retirer un document : l'ajouter à `RETRAITS` dans le script, supprimer son PDF, relancer le script.
 
+Après l'importation, `python3 scripts/ranger.py` ajoute le chapitre et la partie de matière (`rubrique` : `tsq`, `dictee`,
+`expression-ecrite`…) et note chaque changement dans `scripts/reclassements.json`. Un texte suivi de questions porte
+aussi `auteur` (du texte), `bareme` (`[{ "partie", "points" }]`), `duree` en minutes et `corrige` : l'application cache
+ce corrigé jusqu'à la copie rendue.
+
 Sources hébergées, et pourquoi : voir `EN-ATTENTE.md`.

@@ -1,0 +1,972 @@
+[
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3g4-6c17ad",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Angles et polygones",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3g4-fe3b0d",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Angles et polygones",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n2-993b00",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Calcul littéral et équations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n2-8c7393",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Calcul littéral et équations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3d2-f23cd2",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Fonctions linéaires et affines",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3d2-6e037d",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Fonctions linéaires et affines",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3g3-3b8a6f",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Géométrie dans l’espace",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3g3-084d20",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Géométrie dans l’espace",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n5-feb7a2",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Inégalités et inéquations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n5-2e5b28",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Inégalités et inéquations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n1-70961b",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Nombres entiers et rationnels",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n1-5afc5b",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Nombres entiers et rationnels",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3d1-ffe23b",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Notion de fonction",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3d1-90c191",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Notion de fonction",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n6-bb5db7",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Puissances et grandeurs",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n6-251c6d",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Puissances et grandeurs",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n3-f99805",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Racines carrées",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n3-92d39d",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Racines carrées",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3d3-3c2662",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Statistiques et probabilités",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3d3-8d6bcc",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Statistiques et probabilités",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3n4-c10e5f",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Systèmes d’équations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3n4-b42929",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Systèmes d’équations",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3g1-e562d6",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Théorème de Thalès",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3g1-d5a877",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Théorème de Thalès",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-activ-2012-3g2-81a762",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Trigonométrie",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2012-manuel-base-2012-3g2-d29c7e",
+  "avant": {
+   "chapitre": null,
+   "niveau": "bfem"
+  },
+  "apres": {
+   "chapitre": "Trigonométrie",
+   "niveau": "college"
+  }
+ },
+ {
+  "id": "sesamath-2013-cscm2-2012-89e40d",
+  "avant": {
+   "niveau": "cfee"
+  },
+  "apres": {
+   "niveau": "elementaire"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6m2-714ae7",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Aires et périmètres"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6m1-485264",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Angles"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g5-36cd6c",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Axes de symétrie"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g1-bda7bf",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Distances et cercles"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g2-cb08b1",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Droites parallèles et perpendiculaires"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g6-d291f5",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Espace"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n3-7da222",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres décimaux"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n0-ea4cf3",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres entiers, partie 1"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n1-f89487",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres entiers, partie 2"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n2-1f9c87",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres fractions, partie 1"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n5-48edc6",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres fractions, partie 2"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6n4-7959f2",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Opérations avec les nombres décimaux"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6d1-c30b3b",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Proportionnalité"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6d2-02fedb",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Statistiques"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g4-127f27",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Symétrie axiale"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g3-68c781",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Triangles et quadrilatères"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6m3-9aa4ae",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Volumes"
+  }
+ },
+ {
+  "id": "sesamath-2013-manuel-cours-2013-6g0-a2f513",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Éléments de géométrie"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5m1-e2b2bc",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Aires et périmètres"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5m2-12325c",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Aires latérales et volumes"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5g4-fb2f9a",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Angles"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5n4-5eac10",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Calcul littéral"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5n2-894d89",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres en écriture fractionnaire"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5n3-b10ad9",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres relatifs"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5g3-eca709",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Parallélogrammes"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5n1-725f4c",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Priorités, distributivité"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5g5-fc64d6",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Prismes et cylindres"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5d1-ba2855",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Proportionnalité"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5d2-0abf14",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Statistiques"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5g1-96cd77",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Symétrie centrale"
+  }
+ },
+ {
+  "id": "sesamath-2010-manuel-chapitre-2010-5g2-95be2d",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Triangles"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n4-ecaf0f",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Calcul littéral"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4g4-bd3ac0",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Cosinus"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4g3-e1b34f",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Distances et tangentes"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n5-288d54",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Equations, ordre"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n2-7972a8",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Nombres en écriture fractionnaire"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n6-4de0d9",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Proportionnalité"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n3-47b0d1",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Puissances"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4g5-60c675",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Pyramides et cônes"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n1-5a2cdd",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Relatifs"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4n7-c5edde",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Statistiques"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4g1-a5a8b5",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Triangle rectangle"
+  }
+ },
+ {
+  "id": "sesamath-2007-manuel-chapitre-4g2-050539",
+  "avant": {
+   "chapitre": null
+  },
+  "apres": {
+   "chapitre": "Triangles et Parallèles"
+  }
+ },
+ {
+  "id": "sesamath-2014-cscm1-2014-n1-p1-6850c9",
+  "avant": {
+   "titre": "Cahier de mathématiques CM1 (Sésamath, 2014)"
+  },
+  "apres": {
+   "titre": "Une page du cahier de mathématiques CM1 (Sésamath, 2014)"
+  }
+ },
+ {
+  "id": "lpt-cahier-recits-ce1-wolof-ok",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-cr-ce1-pulaar-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-cr-ce1-seereer-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lm-ce1-seereer-30072019",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lm-ce1-wolof-30072019",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-de-maison-ce1-pulaar-30072019",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-pulaar-ce1-niveau-6-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-pulaar-ce1-niveau-7-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-seereer-ce1-niveau-6-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-seereer-ce1-niveau-7-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-wolof-ce1-niveau-6-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-lg-wolof-ce1-niveau-7-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-de-maison-pulaar-ci-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-de-maison-seereer-ci-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-manuel-de-classe-wolof-ci-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-cahier-de-recits-cp-pulaar",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-cahier-de-recits-cp-seereer",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-cahier-de-recits-cp-wolof",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-de-maison-pulaar-cp-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-de-maison-seereer-cp-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-manuel-classe-seereer-cp-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-manuels-classe-pulaar-cp-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-manuels-classe-wolof-cp-complet",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-1-wolof-niveau-1",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-2-wolof-niveau-1",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-3-wolof-niveau-1",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-4-wolof-niveau-1",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-1-wolof-niveau-2",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-2-wolof-niveau-2",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-3-wolof-niveau-2",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ },
+ {
+  "id": "lpt-livret-deco-4-wolof-niveau-2",
+  "avant": {
+   "rubrique": null
+  },
+  "apres": {
+   "rubrique": "langues-nationales"
+  }
+ }
+]

@@ -85,7 +85,8 @@ for (const [i, d] of (cat.documents || []).entries()) {
 
 // catalogue-v2.json : le grand catalogue (niveau, matière, année, sujet ou corrigé), lu par SeNote 2.03 et plus.
 const RANGS = ['elementaire', 'cfee', 'college', 'bfem', 'lycee', 'bac', 'universite'];
-const GENRES = ['sujet', 'corrige', 'cours', 'fascicule', 'exercices', 'article', 'these'];
+const GENRES = ['sujet', 'corrige', 'cours', 'lecon', 'fascicule', 'exercices', 'devoir', 'composition', 'blanc', 'fiche', 'article', 'these'];
+const RUBRIQUES = ['tsq', 'dictee', 'expression-ecrite', 'lecture', 'grammaire', 'conjugaison', 'vocabulaire', 'expression-orale', 'image', 'langues-nationales'];
 const big = JSON.parse(fs.readFileSync(path.join(root, 'catalogue-v2.json'), 'utf8'));
 const bigIds = new Set();
 for (const d of big.documents) {
@@ -100,6 +101,17 @@ for (const d of big.documents) {
   if (!GENRES.includes(d.genre)) err(w, `nature inconnue « ${d.genre} »`);
   if (d.annee !== undefined && !(d.annee >= 1990 && d.annee <= 2100)) err(w, 'année invalide');
   if (d.niveau === 'universite' && (!text(d.filiere) || !text(d.cycle))) err(w, 'filière et cycle obligatoires à l’université');
+  if (d.rubrique !== undefined && !RUBRIQUES.includes(d.rubrique)) err(w, `rubrique inconnue « ${d.rubrique} »`);
+  if (d.chapitre !== undefined && !text(d.chapitre)) err(w, 'chapitre vide');
+  if (/Lecture Pour Tous/.test(d.source) && d.rubrique !== 'langues-nationales') err(w, 'document non rangé : lancer scripts/ranger.py');
+  // CFEE et BFEM : réservés aux vrais sujets et corrigés d'examen.
+  if (['cfee', 'bfem'].includes(d.niveau) && !['sujet', 'corrige'].includes(d.genre)) err(w, `niveau ${d.niveau} réservé aux épreuves : lancer scripts/ranger.py`);
+  // Un texte suivi de questions dit toujours d'où vient son texte, et ce que vaut chaque partie.
+  if (d.rubrique === 'tsq' && d.genre !== 'corrige') {
+    if (!['6e', '5e', '4e', '3e'].includes(d.classe) || d.matiere !== 'francais') err(w, 'TSQ : Français, de la 6e à la 3e');
+    if (!text(d.auteur)) err(w, 'TSQ : auteur du texte manquant');
+    if (!Array.isArray(d.bareme) || !d.bareme.length || d.bareme.some((b) => !text(b.partie) || !(b.points > 0))) err(w, 'TSQ : barème par partie manquant');
+  }
   if (d.corrige && !big.documents.some((x) => x.id === d.corrige && x.genre === 'corrige')) err(w, 'corrigé introuvable');
   if (!text(d.source)) err(w, 'SOURCE MANQUANTE');
   if (!/^https:\/\/\S+$/.test(d.lien || '')) err(w, 'LIEN DE LA SOURCE MANQUANT');
