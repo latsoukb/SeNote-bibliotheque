@@ -123,7 +123,7 @@
    "id": "cp-01",
    "classe": "cp",
    "titre": "Dictée 1",
-   "texte": "Chaque matin, Ndèye prend son sac rouge.\nElle marche avec son amie Astou.\nLes deux filles arrivent à l’école avant la cloche.",
+   "texte": "Chaque matin, Ndeye prend son sac rouge.\nElle marche avec son amie Astou.\nLes deux filles arrivent à l’école avant la cloche.",
    "sons": {
     "tout": [
      "cp-01.mp3"
@@ -302,8 +302,8 @@
      "ce1-03.mp3"
     ],
     "phrases": [
-     "ce1-03-p01.mp3",
-     "ce1-03-p02.mp3",
+     "ce1-03-p01-v2.mp3",
+     "ce1-03-p02-v2.mp3",
      "ce1-03-p03.mp3"
     ],
     "groupes": [
@@ -328,9 +328,9 @@
      "ce1-04.mp3"
     ],
     "phrases": [
-     "ce1-04-p01.mp3",
-     "ce1-04-p02.mp3",
-     "ce1-04-p03.mp3"
+     "ce1-04-p01-v2.mp3",
+     "ce1-04-p02-v2.mp3",
+     "ce1-04-p03-v2.mp3"
     ],
     "groupes": [
      "ce1-04-p01-g01.mp3",
@@ -356,9 +356,9 @@
      "ce1-05.mp3"
     ],
     "phrases": [
-     "ce1-05-p01.mp3",
-     "ce1-05-p02.mp3",
-     "ce1-05-p03.mp3"
+     "ce1-05-p01-v2.mp3",
+     "ce1-05-p02-v2.mp3",
+     "ce1-05-p03-v2.mp3"
     ],
     "groupes": [
      "ce1-05-p01-g01.mp3",
@@ -409,9 +409,9 @@
      "ce2-02.mp3"
     ],
     "phrases": [
-     "ce2-02-p01.mp3",
-     "ce2-02-p02.mp3",
-     "ce2-02-p03.mp3"
+     "ce2-02-p01-v2.mp3",
+     "ce2-02-p02-v2.mp3",
+     "ce2-02-p03-v2.mp3"
     ],
     "groupes": [
      "ce2-02-p01-g01.mp3",
@@ -463,8 +463,8 @@
      "ce2-04.mp3"
     ],
     "phrases": [
-     "ce2-04-p01.mp3",
-     "ce2-04-p02.mp3",
+     "ce2-04-p01-v2.mp3",
+     "ce2-04-p02-v2.mp3",
      "ce2-04-p03.mp3"
     ],
     "groupes": [
@@ -767,7 +767,7 @@
    "id": "cm2-03",
    "classe": "cm2",
    "titre": "Dictée 3",
-   "texte": "Autour du lac Rose, les travailleurs récoltent le sel déposé au fond de l’eau.\nIls le chargent dans des pirogues, puis le laissent sécher en tas blancs sur la rive.\nCe travail pénible exige de protéger la peau contre le soleil et la saumure.\nAprès le séchage, le sel est mis en sac et transporté vers les marchés.\nLes acheteurs l’utilisent pour conserver le poisson et assaisonner les repas, sans toujours connaître l’effort nécessaire à sa récolte.",
+   "texte": "Autour du lac Rose, les travailleurs récoltent le sel déposé au fond de l’eau.\nIls le chargent dans des pirogues, puis le laissent sécher en tas blancs sur la rive.\nCe travail pénible exige de protéger la peau contre le soleil et la saumure.\nAprès le séchage, le sel est mis en sacs et transporté vers les marchés.\nLes acheteurs l’utilisent pour conserver le poisson et assaisonner les repas, sans toujours connaître l’effort nécessaire à sa récolte.",
    "sons": {
     "tout": [
      "cm2-03.mp3"
@@ -803,7 +803,7 @@
    "id": "cm2-04",
    "classe": "cm2",
    "titre": "Dictée 4",
-   "texte": "La griotte connaît l’histoire des familles qu’elle chante lors des cérémonies.\nSa voix puissante rappelle les ancêtres, les alliances et les événements importants du village.\nEn l’écoutant, les enfants découvrent que la parole peut conserver la mémoire d’un peuple.\nLorsqu’elle chante, les femmes répondent en chœur et frappent doucement dans leurs mains.\nLes paroles, parfois anciennes, sont adaptées aux événements du jour, afin que chacun se sente concerné par le récit.",
+   "texte": "La griotte connaît l’histoire des familles qu’elle chante lors des cérémonies.\nSa voix puissante rappelle les ancêtres, les alliances et les événements importants du village.\nEn l’écoutant, les enfants découvrent que la parole peut conserver la mémoire d’un peuple.\nLorsqu’elle chante, les femmes répondent en chœur et frappent doucement dans leurs mains.\nLes paroles, parfois anciennes, sont adaptées aux événements du jour afin que chacun se sente concerné par le récit.",
    "sons": {
     "tout": [
      "cm2-04.mp3"
